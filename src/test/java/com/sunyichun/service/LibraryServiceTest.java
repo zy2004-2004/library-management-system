@@ -33,7 +33,7 @@ public class LibraryServiceTest {
     @Test
     public void borrowBookShouldReduceStock() {
         LoanRecord record = service.borrowBook("M001", "B001", 14, today);
-        assertEquals(1, service.getBook("B001").orElseThrow().getAvailableStock());
+        assertEquals(1, service.getBook("B001").get().getAvailableStock());
         assertFalse(record.isReturned());
     }
 
@@ -49,7 +49,7 @@ public class LibraryServiceTest {
         service.borrowBook("M001", "B001", 14, today);
         LoanRecord record = service.listActiveLoans().get(0);
         service.returnBook(record.getRecordId(), today.plusDays(5));
-        assertEquals(2, service.getBook("B001").orElseThrow().getAvailableStock());
+        assertEquals(2, service.getBook("B001").get().getAvailableStock());
         assertTrue(record.isReturned());
     }
 

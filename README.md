@@ -20,7 +20,7 @@
 | 逾期统计 | 统计当前借阅中且超过应还日期的记录数量 |
 
 ## 4. 技术栈
-- Java 17
+- Java 8（JDK 1.8）
 - Swing（JFrame、JTable、JTabbedPane、JDialog）
 - Maven 构建
 - JUnit 4（测试依赖）
@@ -84,7 +84,7 @@ mvn exec:java -Dexec.mainClass="com.sunyichun.Main"
 当前限制：数据保存在内存中，程序退出后数据不会持久化；尚未实现密码登录、预约借书、罚款计算和报表导出。这些内容可作为后续改进方向。
 
 ## 10. 参考资料
-- Oracle. Java Platform, Standard Edition Documentation[EB/OL]. https://docs.oracle.com/en/java/javase/17/
+- Oracle. Java Platform, Standard Edition 8 Documentation[EB/OL]. https://docs.oracle.com/javase/8/docs/
 - Oracle. Swing Tutorial[EB/OL]. https://docs.oracle.com/javase/tutorial/uiswing/
 - 陈明. Java 程序设计基础[M]. 北京: 清华大学出版社, 2021.
 

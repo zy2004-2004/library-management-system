@@ -19,7 +19,7 @@ public class MemberDao {
 
     public boolean update(Member member) {
         Optional<Member> existing = findByMemberId(member.getMemberId());
-        if (existing.isEmpty()) {
+        if (!existing.isPresent()) {
             return false;
         }
         Member target = existing.get();

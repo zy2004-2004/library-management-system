@@ -38,7 +38,7 @@ public class LibraryService {
     }
 
     public List<Book> listBooks(String keyword) {
-        if (keyword == null || keyword.isBlank()) {
+        if (keyword == null || keyword.trim().isEmpty()) {
             return bookDao.findAll();
         }
         return bookDao.searchByKeyword(keyword.trim());
@@ -57,7 +57,7 @@ public class LibraryService {
     }
 
     public List<Member> listMembers(String keyword) {
-        if (keyword == null || keyword.isBlank()) {
+        if (keyword == null || keyword.trim().isEmpty()) {
             return memberDao.findAll();
         }
         return memberDao.searchByKeyword(keyword.trim());

@@ -20,7 +20,7 @@ public class BookDao {
 
     public boolean update(Book book) {
         Optional<Book> existing = findByIsbn(book.getIsbn());
-        if (existing.isEmpty()) {
+        if (!existing.isPresent()) {
             return false;
         }
         Book target = existing.get();
